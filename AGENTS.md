@@ -20,7 +20,7 @@ CI (`.github/workflows/ci.yml`) runs the tests, `go vet` and the build on every 
 - Write the test first: watch it fail, write the smallest code that passes, then refactor. Commit the test and the implementation together.
 - Aim for 80% coverage or more in every package. CI prints the coverage and doesn't enforce it.
 - Don't add comments to code. Clear names, small functions and descriptive test names do that job. The exceptions are package documentation, an algorithm that needs a mathematical explanation, and a workaround for a bug in a dependency.
-- Commands receive the prompter, the generator and the file writer through `createDependencies` (`cmd/create.go`), so their tests run without a terminal and without writing files. Put new prompts and I/O behind those interfaces.
+- `create` receives the prompter, the generator and the file writer through `createDependencies` (`cmd/create.go`), so its tests run without a terminal and can fake each one. A test that keeps the real file writer writes only inside `t.TempDir()`. Put new prompts and I/O behind those interfaces.
 
 ## Generated projects
 
